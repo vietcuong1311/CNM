@@ -1,0 +1,10 @@
+<h2>Edit Product</h2>
+
+<form method="post" action="/products/edit/<%= product.id %>">
+    Name: <input name="name" value="<%= product.name %>"><br>
+    Price: <input name="price" type="number" step="0.01" value="<%= product.price %>"><br>
+    Quantity: <input name="quantity" type="number" value="<%= product.quantity %>"><br>
+    <button type="submit">Update</button>
+</form>
+
+<a href="/products">Back</a>
