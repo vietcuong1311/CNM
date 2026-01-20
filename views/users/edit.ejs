@@ -1,0 +1,9 @@
+<h2>Edit User</h2>
+
+<form method="post" action="/users/edit/<%= user.id %>">
+    Name: <input name="name" value="<%= user.name %>"><br>
+    Email: <input name="email" value="<%= user.email %>"><br>
+    <button type="submit">Update</button>
+</form>
+
+<a href="/users">Back</a>

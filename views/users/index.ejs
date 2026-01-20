@@ -1,0 +1,20 @@
+<h2>User List</h2>
+<a href="/users/create">+ Add User</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th><th>Name</th><th>Email</th><th>Action</th>
+    </tr>
+    <% users.forEach(u => { %>
+        <tr>
+            <td><%= u.id %></td>
+            <td><%= u.name %></td>
+            <td><%= u.email %></td>
+            <td>
+                <a href="/users/edit/<%= u.id %>">Edit</a> |
+                <a href="/users/delete/<%= u.id %>"
+                   onclick="return confirm('Delete?')">Delete</a>
+            </td>
+        </tr>
+    <% }) %>
+</table>
