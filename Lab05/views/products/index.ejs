@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Products</title>
+</head>
+<body>
+  <h2>Product List</h2>
+
+  <a href="/products/create">➕ Add Product</a>
+
+  <table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Image</th>
+      <th>Action</th>
+    </tr>
+
+    <% products.forEach(p => { %>
+      <tr>
+        <td><%= p.name %></td>
+        <td><%= p.price %></td>
+        <td>
+          <% if (p.url_image) { %>
+            <img src="<%= p.url_image %>" width="80" />
+          <% } %>
+        </td>
+        <td>
+          <a href="/products/edit/<%= p.id %>">✏️ Edit</a>
+          |
+          <a href="/products/delete/<%= p.id %>"
+             onclick="return confirm('Delete this product?')">
+             ❌ Delete
+          </a>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+</body>
+</html>
